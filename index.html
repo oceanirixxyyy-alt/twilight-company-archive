@@ -146,11 +146,11 @@ function render(){
  const q=search.value.trim().toLowerCase();let shown=0;
  cards.forEach(card=>{
   const folder=card.dataset.folder;
-  const inFolder=currentFolder==='all'||currentFolder==='eclipse'||(currentFolder==='trollge'?['trollge','fleshlings','losers','sicklebreed'].includes(folder):folder===currentFolder);
+  const inFolder=currentFolder==='all'||(currentFolder==='trollge'?['trollge','fleshlings','losers','sicklebreed'].includes(folder):folder===currentFolder);
   const match=inFolder&&card.dataset.name.includes(q);
   card.style.display=match?'block':'none';if(match)shown++;
  });
- empty.style.display=shown?'none':'block';
+ empty.style.display=(shown||currentFolder==='eclipse')?'none':'block';
  eclipseFolders.hidden=currentFolder!=='eclipse';
  subFolders.hidden=currentFolder!=='trollge';
  folderLocation.textContent='DIRECTORY: '+labels[currentFolder];
