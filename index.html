@@ -58,7 +58,15 @@ footer{border-top:1px solid #493052;padding:25px 0 35px;color:#95829d;font:9px '
 @media(max-width:760px){.nav{padding:14px 18px}nav{gap:12px}nav a{font-size:9px}.navtag{display:none}.wrap{padding:0 18px}.hero{grid-template-columns:1fr;padding:58px 0 45px;gap:28px}.hero-stamp{min-height:190px}.stamp-mark{font-size:70px}.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:480px){.brand{font-size:19px}nav{gap:9px}.cards{grid-template-columns:1fr}.hero h1{font-size:64px}.section h2{font-size:32px}.tools{flex-direction:column}.filter{padding:12px}}
 
-</style>
+
+.folder-bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.folder-button{background:linear-gradient(145deg,#1c1223,#100c14);border:1px solid #68417d;color:#d9c4e2;padding:13px 16px;min-height:48px;font:10px 'IBM Plex Mono',monospace;letter-spacing:1px;text-align:left;cursor:pointer;transition:.18s}
+.folder-button:hover,.folder-button.active{border-color:#c17aeb;color:#f0dafa;box-shadow:0 0 17px #963fc044,inset 0 0 18px #9b4be51c}
+.folder-icon{color:#bd78e7;font-size:15px;margin-right:8px}
+.folder-count{color:#a987ba;margin-left:10px;font-size:9px}
+.subfolders{padding:13px 14px;margin:0 0 14px;border:1px dashed #51345f;background:#0c0910}
+.folder-location{font:9px 'IBM Plex Mono',monospace;color:#9b82a5;letter-spacing:1.4px;margin:17px 0 12px}
+\n</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -69,17 +77,27 @@ footer{border-top:1px solid #493052;padding:25px 0 35px;color:#95829d;font:9px '
 <div class="hero-stamp"><div class="stamp-top"><span>ARCHIVE DIVISION</span><span>TC / 001</span></div><div class="stamp-mark">T.C.</div><div class="stamp-bottom">DOCUMENT • CATALOGUE • PRESERVE</div><div class="status"><i class="dot"></i> DATABASE STATUS: ONLINE</div></div>
 </section>
 <div class="notice"><b>ARCHIVE NOTICE //</b> This is an independently maintained fan reference for the Twilight Company game project. Entries may be incomplete, provisional, or subject to revision as development continues.</div>
-<section class="section" id="entities"><div class="section-head"><div><div class="micro">01 / Known subjects</div><h2>Entity database</h2></div><div class="section-note">SEARCH THE CATALOGUE ↓</div></div>
-<div class="tools"><input class="search" id="search" type="search" placeholder="Search entities..." aria-label="Search entities"><select class="filter" id="filter" aria-label="Filter entities"><option value="all">ALL RECORDS</option><option value="entity">ENTITY</option><option value="group">GROUP</option></select></div>
+<section class="section" id="entities"><div class="section-head"><div><div class="micro">01 / Known subjects</div><h2>Entity database</h2></div><div class="section-note">CLASSIFIED FOLDER INDEX ↓</div></div>
+<div class="tools"><input class="search" id="search" type="search" placeholder="Search entities..." aria-label="Search entities"></div>
+<div class="folder-bar" id="topFolders">
+<button class="folder-button active" data-folder-select="all"><span class="folder-icon">▤</span> ALL RECORDS</button>
+<button class="folder-button" data-folder-select="trollge"><span class="folder-icon">▰</span> THE TROLLGE INCIDENT <span class="folder-count">06</span></button>
+<button class="folder-button" data-folder-select="aurora"><span class="folder-icon">▱</span> AURORA WOODS</button>
+</div>
+<div class="folder-bar subfolders" id="subFolders" hidden>
+<button class="folder-button" data-folder-select="fleshlings"><span class="folder-icon">▰</span> THE FLESHLINGS</button>
+<button class="folder-button" data-folder-select="losers"><span class="folder-icon">▰</span> THE LOSERS OF HELL</button>
+<button class="folder-button" data-folder-select="sicklebreed"><span class="folder-icon">▰</span> THE SICKLEBREED</button>
+</div>
+<div class="folder-location" id="folderLocation">DIRECTORY: ROOT</div>
 <div class="cards" id="entityGrid">
-<article class="entity" data-name="ambusher" data-kind="entity"><div class="id">ENTITY / TC-001</div><h3>Ambusher</h3><p>A horned entity recorded in the current roster.</p><div class="foot"><span class="tag">ENTITY</span><span>FILE OPEN</span></div></article>
-<article class="entity" data-name="greecher" data-kind="entity"><div class="id">ENTITY / TC-002</div><h3>Greecher</h3><p>A creature identified by its prominent mouth.</p><div class="foot"><span class="tag">ENTITY</span><span>FILE OPEN</span></div></article>
-<article class="entity" data-name="vile" data-kind="entity"><div class="id">ENTITY / TC-003</div><h3>Vile</h3><p>A gas-mask-wearing entity in the current roster.</p><div class="foot"><span class="tag">ENTITY</span><span>FILE OPEN</span></div></article>
-<article class="entity" data-name="goner" data-kind="entity"><div class="id">ENTITY / TC-004</div><h3>Goner</h3><p>A dark, spiked entity with multiple eyes.</p><div class="foot"><span class="tag">ENTITY</span><span>FILE OPEN</span></div></article>
-<article class="entity" data-name="aurora woods" data-kind="entity"><div class="id">ENTITY / TC-005</div><h3>Aurora Woods</h3><p>A pale, long-limbed entity documented separately from the others.</p><div class="foot"><span class="tag">ENTITY</span><span>FILE OPEN</span></div></article>
-<article class="entity" data-name="sickler 1 sickler one" data-kind="entity"><div class="id">ENTITY / TC-006</div><h3>Sickler 1</h3><p>The first recorded Sickler is a compact, bristling figure whose spines catch the light in unnatural blue and violet flashes. Witnesses often notice its glow before they can make out its shape. Its movements are difficult to follow, leaving the impression that it never stays in one place for long. Its origin remains unknown.</p><div class="foot"><span class="tag">ENTITY</span><span>FILE OPEN</span></div></article>
-<article class="entity" data-name="sickler 2 sickler two" data-kind="entity"><div class="id">ENTITY / TC-007</div><h3>Sickler 2</h3><p>A red-lit variant surrounded by clustered, spined growths. Its silhouette appears crowded, as though several forms are pressing through the same body. The smaller shapes along its frame have not been identified as separate organisms or extensions of the main entity. For now, the archive classifies it as a single subject.</p><div class="foot"><span class="tag">ENTITY</span><span>FILE OPEN</span></div></article>
-<article class="entity" data-name="the sicklebreed sickler family" data-kind="group"><div class="id">GROUP / TC-008</div><h3>The Sicklebreed</h3><p>A family of related entities. Sickler 1 and Sickler 2 are the first two variants currently documented in this archive.</p><div class="foot"><span class="tag">GROUP FILE</span><span>INDEXED</span></div></article>
+<article class="entity" data-name="ambusher" data-folder="fleshlings"><div class="id">ENTITY / TC-001</div><h3>Ambusher</h3><p>A horned entity recorded in the current roster.</p><div class="foot"><span class="tag">THE FLESHLINGS</span><span>FILE OPEN</span></div></article>
+<article class="entity" data-name="greecher" data-folder="fleshlings"><div class="id">ENTITY / TC-002</div><h3>Greecher</h3><p>A creature identified by its prominent mouth.</p><div class="foot"><span class="tag">THE FLESHLINGS</span><span>FILE OPEN</span></div></article>
+<article class="entity" data-name="vile" data-folder="fleshlings"><div class="id">ENTITY / TC-003</div><h3>Vile</h3><p>A gas-mask-wearing entity in the current roster.</p><div class="foot"><span class="tag">THE FLESHLINGS</span><span>FILE OPEN</span></div></article>
+<article class="entity" data-name="goner" data-folder="losers"><div class="id">ENTITY / TC-004</div><h3>Goner</h3><p>A dark, spiked entity with multiple eyes.</p><div class="foot"><span class="tag">THE LOSERS OF HELL</span><span>FILE OPEN</span></div></article>
+<article class="entity" data-name="aurora woods" data-folder="aurora"><div class="id">ENTITY / TC-005</div><h3>Aurora Woods</h3><p>A pale, long-limbed entity kept outside the Trollge Incident directory.</p><div class="foot"><span class="tag">INDEPENDENT FILE</span><span>FILE OPEN</span></div></article>
+<article class="entity" data-name="sickler 1 sickler one" data-folder="sicklebreed"><div class="id">ENTITY / TC-006</div><h3>Sickler 1</h3><p>The first recorded Sickler is a compact, bristling figure whose spines catch the light in unnatural blue and violet flashes. Witnesses often notice its glow before they can make out its shape. Its movements are difficult to follow, leaving the impression that it never stays in one place for long. Its origin remains unknown.</p><div class="foot"><span class="tag">THE SICKLEBREED</span><span>FILE OPEN</span></div></article>
+<article class="entity" data-name="sickler 2 sickler two" data-folder="sicklebreed"><div class="id">ENTITY / TC-007</div><h3>Sickler 2</h3><p>A red-lit variant surrounded by clustered, spined growths. Its silhouette appears crowded, as though several forms are pressing through the same body. The smaller shapes along its frame have not been identified as separate organisms or extensions of the main entity. For now, the archive classifies it as a single subject.</p><div class="foot"><span class="tag">THE SICKLEBREED</span><span>FILE OPEN</span></div></article>
 <div class="empty" id="empty">NO MATCHING RECORDS FOUND.</div>
 </div></section>
 <section class="section" id="locations"><div class="section-head"><div><div class="micro">02 / Recorded environments</div><h2>Location files</h2></div><div class="section-note">ENVIRONMENT INDEX</div></div><div class="split"><article class="record"><span class="micro">LOCATION / TC-L001</span><h3>Shark Exhibit</h3><p>An aquarium exhibit featuring a large viewing enclosure, shark displays, and a feeding hatch. Further details pending.</p></article><article class="record"><span class="micro">LOCATION / PENDING</span><h3>Additional locations</h3><p>Other environments will be catalogued here as their layouts and details are documented.</p></article></div></section>
@@ -87,9 +105,36 @@ footer{border-top:1px solid #493052;padding:25px 0 35px;color:#95829d;font:9px '
 </main>
 <footer><div class="wrap footer-inner"><span>TWILIGHT COMPANY ARCHIVE</span><span>UNOFFICIAL PROJECT DATABASE · VERSION 0.1</span><span>RECORDS SUBJECT TO REVISION</span></div></footer>
 <script>
-const search=document.getElementById('search'),filter=document.getElementById('filter'),cards=[...document.querySelectorAll('.entity')],empty=document.getElementById('empty');
-function update(){const q=search.value.trim().toLowerCase(),kind=filter.value;let shown=0;cards.forEach(card=>{const match=card.dataset.name.includes(q)&&(kind==='all'||card.dataset.kind===kind);card.style.display=match?'block':'none';if(match)shown++});empty.style.display=shown?'none':'block'}
-search.addEventListener('input',update);filter.addEventListener('change',update);
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.entity')];
+const empty=document.getElementById('empty');
+const topFolders=document.getElementById('topFolders');
+const subFolders=document.getElementById('subFolders');
+const folderLocation=document.getElementById('folderLocation');
+let currentFolder='all';
+const labels={all:'ROOT',trollge:'THE TROLLGE INCIDENT',aurora:'AURORA WOODS',fleshlings:'THE TROLLGE INCIDENT / THE FLESHLINGS',losers:'THE TROLLGE INCIDENT / THE LOSERS OF HELL',sicklebreed:'THE TROLLGE INCIDENT / THE SICKLEBREED'};
+function render(){
+ const q=search.value.trim().toLowerCase();
+ let shown=0;
+ cards.forEach(card=>{
+  const folder=card.dataset.folder;
+  const inFolder=currentFolder==='all'||(currentFolder==='trollge'?folder!=='aurora':folder===currentFolder);
+  const match=inFolder&&card.dataset.name.includes(q);
+  card.style.display=match?'block':'none';
+  if(match)shown++;
+ });
+ empty.style.display=shown?'none':'block';
+ subFolders.hidden=currentFolder!=='trollge'&&currentFolder!=='fleshlings'&&currentFolder!=='losers'&&currentFolder!=='sicklebreed';
+ folderLocation.textContent='DIRECTORY: '+labels[currentFolder];
+ document.querySelectorAll('[data-folder-select]').forEach(button=>button.classList.toggle('active',button.dataset.folderSelect===currentFolder));
+}
+document.querySelectorAll('[data-folder-select]').forEach(button=>button.addEventListener('click',()=>{
+ currentFolder=button.dataset.folderSelect;
+ if(currentFolder==='fleshlings'||currentFolder==='losers'||currentFolder==='sicklebreed'){}
+ render();
+}));
+search.addEventListener('input',render);
+render();
 </script>
 </body>
 </html>
