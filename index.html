@@ -101,12 +101,10 @@ footer{border-top:1px solid #493052;padding:25px 0 35px;color:#95829d;font:9px '
 <button class="folder-button" data-folder-select="eclipse"><span class="folder-icon">▰</span> ECLIPSE EVENT</button>
 </div>
 <div class="folder-bar subfolders" id="eclipseFolders" hidden>
-<button class="folder-button" data-folder-select="trollge"><span class="folder-icon">▰</span> THE TROLLGE INCIDENT <span class="folder-count">07</span></button>
-</div>
-<div class="folder-bar subfolders" id="subFolders" hidden>
-<button class="folder-button" data-folder-select="fleshlings"><span class="folder-icon">▰</span> THE FLESHLINGS</button>
-<button class="folder-button" data-folder-select="losers"><span class="folder-icon">▰</span> THE LOSERS OF HELL</button>
-<button class="folder-button" data-folder-select="sicklebreed"><span class="folder-icon">▰</span> THE SICKLEBREED</button>
+ <button class="folder-button" data-folder-select="trollge"><span class="folder-icon">▰</span> THE TROLLGE INCIDENT <span class="folder-count">01</span></button>
+ <button class="folder-button" data-folder-select="fleshlings"><span class="folder-icon">▰</span> THE FLESHLINGS</button>
+ <button class="folder-button" data-folder-select="losers"><span class="folder-icon">▰</span> THE LOSERS OF HELL</button>
+ <button class="folder-button" data-folder-select="sicklebreed"><span class="folder-icon">▰</span> THE SICKLEBREED</button>
 </div>
 <div class="folder-location" id="folderLocation">DIRECTORY: ROOT</div>
 <div class="cards" id="entityGrid">
@@ -142,21 +140,20 @@ const search=document.getElementById('search');
 const cards=[...document.querySelectorAll('.entity')];
 const empty=document.getElementById('empty');
 const eclipseFolders=document.getElementById('eclipseFolders');
-const subFolders=document.getElementById('subFolders');
+
 const folderLocation=document.getElementById('folderLocation');
 let currentFolder='all';
-const labels={all:'ROOT',eclipse:'ECLIPSE EVENT',trollge:'ECLIPSE EVENT / THE TROLLGE INCIDENT',fleshlings:'ECLIPSE EVENT / THE TROLLGE INCIDENT / THE FLESHLINGS',losers:'ECLIPSE EVENT / THE TROLLGE INCIDENT / THE LOSERS OF HELL',sicklebreed:'ECLIPSE EVENT / THE TROLLGE INCIDENT / THE SICKLEBREED'};
+const labels={all:'ROOT',eclipse:'ECLIPSE EVENT',trollge:'ECLIPSE EVENT / THE TROLLGE INCIDENT',fleshlings:'ECLIPSE EVENT / THE FLESHLINGS',losers:'ECLIPSE EVENT / THE LOSERS OF HELL',sicklebreed:'ECLIPSE EVENT / THE SICKLEBREED'};
 function render(){
  const q=search.value.trim().toLowerCase();let shown=0;
  cards.forEach(card=>{
   const folder=card.dataset.folder;
-  const inFolder=currentFolder==='all'||(currentFolder==='trollge'?['trollge','fleshlings','losers','sicklebreed'].includes(folder):folder===currentFolder);
+  const inFolder=currentFolder==='all'||(currentFolder==='eclipse'?['trollge','fleshlings','losers','sicklebreed'].includes(folder):folder===currentFolder);
   const match=inFolder&&card.dataset.name.includes(q);
   card.style.display=match?'block':'none';if(match)shown++;
  });
  empty.style.display=(shown||currentFolder==='eclipse')?'none':'block';
  eclipseFolders.hidden=currentFolder!=='eclipse';
- subFolders.hidden=currentFolder!=='trollge';
  folderLocation.textContent='DIRECTORY: '+labels[currentFolder];
  document.querySelectorAll('[data-folder-select]').forEach(button=>button.classList.toggle('active',button.dataset.folderSelect===currentFolder));
 }
